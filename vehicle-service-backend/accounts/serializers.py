@@ -129,3 +129,21 @@ class LogoutSerializer(serializers.Serializer):
     def save(self, **kwargs):
         self.token.blacklist()
         return self.token
+    
+class ProfileUpdateSerializer(serializers.ModelSerializer):
+    """Fields a customer may change on their own profile."""
+
+    class Meta:
+        model = User
+        fields = ["full_name", "phone", "address"]
+
+    def validate_full_name(self, value):
+        value = value.strip()
+        if len(value) < 3:
+            raise serializers.ValidationError("Enter your full name (at least 3 characters).")
+        return value
+
+    def validate_phone(self, value):
+        if value and not PHONE_PATTERN.match(value):
+            raise serializers.ValidationError("Enter a valid phone number (10 to 15 digits).")
+        return value    

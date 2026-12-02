@@ -59,7 +59,9 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "accounts",
-    "cars"
+    "cars",
+    "shop",
+    "orders",
 ]
 
 MIDDLEWARE = [
