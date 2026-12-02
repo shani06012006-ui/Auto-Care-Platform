@@ -6,7 +6,6 @@ from django.db import models
 class UserRole(models.TextChoices):
     ADMIN = "admin", "Admin"
     CUSTOMER = "customer", "Customer"
-    MECHANIC = "mechanic", "Mechanic"
 
 
 class UserManager(BaseUserManager):
@@ -44,8 +43,8 @@ class UserManager(BaseUserManager):
 
 class User(AbstractBaseUser, PermissionsMixin):
     """
-    Single user table for all roles. The role field decides which dashboard
-    and API permissions apply.
+    Single user table for all roles. The role field decides which
+    permissions apply. Customers shop; admins manage through Django Admin.
     """
 
     full_name = models.CharField(max_length=150)
@@ -83,7 +82,3 @@ class User(AbstractBaseUser, PermissionsMixin):
     @property
     def is_customer_role(self):
         return self.role == UserRole.CUSTOMER
-
-    @property
-    def is_mechanic_role(self):
-        return self.role == UserRole.MECHANIC
